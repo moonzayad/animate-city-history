@@ -18,6 +18,7 @@ jobs:
       - run: python test_scenic.py
       - run: python test_voice.py
       - run: python test_highrise.py
+      - run: python test_craft.py
       - run: python v11/pipeline.py check
   media:
     runs-on: windows-latest

@@ -23,6 +23,31 @@ for k,c in colors.items():
  m=bpy.data.materials.new(k)
  m.diffuse_color=tuple((x/255)**2.2 for x in bytes.fromhex(c))+(1,)
  m.roughness=.27 if k in ('water','glass','gold') else .85
+ m.use_nodes=True
+ nodes=m.node_tree.nodes;link=m.node_tree.links.new
+ shader=nodes.get('Principled BSDF')
+ shader.inputs['Base Color'].default_value=m.diffuse_color
+ shader.inputs['Metallic'].default_value={'iron':.78,'gold':.93}.get(k,0)
+ shader.inputs['Roughness'].default_value={'water':.14,'glass':.16,'gold':.29,'iron':.52}.get(k,.78)
+ if k in ('water','glass'):shader.inputs['IOR'].default_value=1.333 if k=='water' else 1.5
+ pos=nodes.new('ShaderNodeNewGeometry')
+ axes=nodes.new('ShaderNodeVectorMath');axes.operation='MULTIPLY'
+ axes.inputs[1].default_value={'timber':(1,1,17),'water':(1,6,1),'slate':(1,1,8)}.get(k,(1,1,1))
+ link(pos.outputs['Position'],axes.inputs[0])
+ noise=nodes.new('ShaderNodeTexNoise')
+ noise.inputs['Scale'].default_value=3.3 if k!='gold' else 38
+ noise.inputs['Detail'].default_value=5.
+ link(axes.outputs[0],noise.inputs['Vector'])
+ ramp=nodes.new('ShaderNodeValToRGB')
+ for stop,factor in zip(ramp.color_ramp.elements,[.46,1.17]):
+  stop.color=tuple(min(1,x*factor) for x in m.diffuse_color[:3])+(1,)
+ link(noise.outputs['Fac'],ramp.inputs[0])
+ if k!='glass':link(ramp.outputs['Color'],shader.inputs['Base Color'])
+ bump=nodes.new('ShaderNodeBump')
+ bump.inputs['Strength'].default_value=.085 if k in ('water','gold','glass') else .36
+ bump.inputs['Distance'].default_value=.008 if k in ('gold','glass') else .045
+ link(noise.outputs['Fac'],bump.inputs['Height'])
+ if k!='glass':link(bump.outputs['Normal'],shader.inputs['Normal'])
  mats[k]=m
 def part(x,y,z,w,d,h,mat,at,shape='box'):
  if shape=='box':bpy.ops.mesh.primitive_cube_add(size=1)
@@ -86,4 +111,8 @@ for i,s in enumerate(doc['scenes']):
  start=end
 sc.frame_end=start-1
 bpy.ops.wm.save_as_mainfile(filepath=str(Path(out).resolve()/'model.blend'))
-bpy.ops.render.render(animation=True)
+if '--sample-frame' in sys.argv:
+ sc.frame_set(int(sys.argv[sys.argv.index('--sample-frame')+1]))
+ sc.render.filepath=str(Path(out).resolve()/'preview.png')
+ bpy.ops.render.render(write_still=True)
+else:bpy.ops.render.render(animation=True)

@@ -38,7 +38,12 @@
         16,
         18
       ],
-      "effect": "embers"
+      "effect": "embers",
+      "light": [
+        0.49,
+        0.22
+      ],
+      "mist": 0.48
     },
     {
       "site": "Kyoto",
@@ -60,7 +65,7 @@
           "floors": 3,
           "material": "timber",
           "upper": "gold",
-          "cover": "slate",
+          "cover": "timber",
           "roof": "hip",
           "tiers": true,
           "taper": 0.83,
@@ -82,6 +87,38 @@
         4,
         16,
         18
+      ],
+      "light": [
+        0.22,
+        0.08
+      ],
+      "mist": 0.19,
+      "crew": [
+        {
+          "origin": [
+            -2.46,
+            -3.04,
+            0.535
+          ],
+          "heading": 0,
+          "scale": 0.725,
+          "action": "walk",
+          "coat": "374862",
+          "pace": 1.04
+        },
+        {
+          "origin": [
+            1.79,
+            -3.04,
+            0.535
+          ],
+          "heading": 90,
+          "scale": 0.72,
+          "action": "work",
+          "coat": "ba6733",
+          "start": 0.42,
+          "pace": 1.21
+        }
       ]
     },
     {
@@ -104,7 +141,7 @@
           "floors": 3,
           "material": "timber",
           "upper": "gold",
-          "cover": "slate",
+          "cover": "timber",
           "roof": "hip",
           "tiers": true,
           "taper": 0.83,
@@ -127,8 +164,63 @@
         16,
         18
       ],
-      "effect": "regild"
+      "effect": "regild",
+      "light": [
+        0.08,
+        0.68
+      ],
+      "mist": 0.24,
+      "crew": [
+        {
+          "origin": [
+            -2.46,
+            -3.04,
+            0.535
+          ],
+          "heading": 0,
+          "scale": 0.725,
+          "action": "walk",
+          "coat": "374862",
+          "pace": 1.04
+        },
+        {
+          "origin": [
+            1.79,
+            -3.04,
+            0.535
+          ],
+          "heading": 90,
+          "scale": 0.72,
+          "action": "work",
+          "coat": "ba6733",
+          "start": 0,
+          "pace": 1.21
+        }
+      ]
     }
   ],
-  "landscape": "pond"
+  "landscape": "pond",
+  "locator": {
+    "title": "KYOTO",
+    "points": [
+      {
+        "name": "Kinkaku-ji",
+        "lon": 135.72951,
+        "lat": 35.03959,
+        "source": "https://mapcarta.com/26579662"
+      },
+      {
+        "name": "Nijo Castle",
+        "lon": 135.7475,
+        "lat": 35.014167,
+        "source": "https://ikou-go-to-japan.com/en/spot/q1013399/"
+      },
+      {
+        "name": "Kyoto Station",
+        "lon": 135.758273,
+        "lat": 34.985602,
+        "source": "https://www.city.kyoto.lg.jp/gyozai/cmsfiles/contents/0000222/222702/beltusi1.pdf"
+      }
+    ]
+  }
 }

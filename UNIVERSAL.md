@@ -18,3 +18,5 @@ Treat the modern high-rise study as a camera and staging example only. Before ea
 
 ## Map review
 For produce.py the SITE PLAN inset shows local asset footprints from the current chapter and a ring at its focus. It is schematic, fixed for the chapter and has no implied geographic north. Check it against the period evidence. For overview and travel shots use a separate dated geographic locator with source, scale and route review. Set site_plan to false in the scene pack if the local inset would mislead or duplicate a supplied map. Never reuse the modern test grid for a period location.
+
+Before producing a film, read CRAFT.md. Where a supported pack exists, use cityfilm.py, review the locator, date evidence, asset provenance and motion, and preserve the review draft for approval.

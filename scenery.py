@@ -30,9 +30,9 @@ class Mesh:
    dx=rad*cos(a);dy=rad*sin(a);Z=z+h*(.43+.51*u)
    if near:
     self.poly([(x,y,Z-.21*h),(x+dx,y+dy,Z),(x+.038*h,y,Z-.17*h)],'4c3827')
-   self.blob(x+dx,y+dy,Z,rad*1.25,rad,rad*.79,palette[int(u*3.95)],3,7)
-   if near:
-    for _ in range(10):
+   self.blob(x+dx,y+dy,Z,rad*1.16,rad,rad*.59,palette[int(u*3.95)],3,7)
+   if near or (j%2==0 and abs(x)<28 and y<25):
+    for _ in range(10 if near else 5):
      self.blob(x+dx+rad*r.uniform(-1,1),y+dy+rad*r.uniform(-.9,.9),Z+rad*r.uniform(-.26,.61),rad*.36,rad*.36,rad*.3,r.choice(palette),3,5)
  def garden(self):
   r=self.r

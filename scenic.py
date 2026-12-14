@@ -7,6 +7,9 @@ def geometry(d):
  else:g.box(0,0,-.3,180,180,.3,'878753')
  for s in d['scenes']:
   end=start+s['seconds']
+  if s.get('crew') and d.get('landscape')=='pond':
+   g.span=(start,end)
+   for i in range(44):g.box((i-21.5)*.13,-3.04,.295,.126,.49,.24,'826444',4)
   for b in s['assets']:
    g.span=(start,end)
    k=b['kind'];x,y,w,h,z=b['rect']
@@ -22,6 +25,7 @@ def geometry(d):
  return g
 def frames(d,indices):
  import scenic_gl as gl
+ from dynamics import mobile
  g=geometry(d);print('triangles',len(g.rows)//3,flush=True)
  gl.init(g.rows,d['width']);del g
  for n in indices:
@@ -33,4 +37,6 @@ def frames(d,indices):
   at=np.array(s.get('focus',[0,0,1]),float)
   eye=at+r*np.array([math.sin(a)*math.cos(e),-math.cos(a)*math.cos(e),math.sin(e)])
   effect=s.get('effect')
-  yield gl.frame(t,eye,at,1-u/s['seconds'] if effect=='embers' else 0, u/s['seconds'] if effect=='regild' else 0)
+  lighting=s.get('light',[0,0])
+  warmth=lighting[0]+(lighting[1]-lighting[0])*u/s['seconds']
+  yield gl.frame(t,eye,at,1-u/s['seconds'] if effect=='embers' else 0, u/s['seconds'] if effect=='regild' else 0,mobile=mobile(s,u) or None,warmth=warmth,mist=s.get('mist',0))

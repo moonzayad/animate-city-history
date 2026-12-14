@@ -70,7 +70,7 @@ void main(){
 fs="""
 in vec3 c,w,shadow;flat in float k;out vec4 frag;
 uniform sampler2D sm,mirror;uniform vec3 eye;uniform float time,passNo;
-uniform vec2 dim;uniform float embers,regild;
+uniform vec2 dim;uniform float embers,regild,warmth,mist;
 float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.103,.0973));q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
 vec3 haze(vec3 a,vec3 v,float dist){
@@ -94,7 +94,7 @@ void main(){
  if(passNo==1. && (w.z<0.||k==1.))discard;
  float d=length(w-eye);vec3 V=normalize(eye-w);
  vec3 N=normalize(cross(dFdx(w),dFdy(w)));
- vec3 L=normalize(vec3(-.52,-.44,.89));
+ vec3 L=normalize(vec3(-.52,-.44,.89-.47*warmth));
  vec2 p=w.xy+w.z*vec2(.35,1.);
  vec3 sky=vec3(.84,.87,.84);
  if(k==1.){
@@ -113,11 +113,19 @@ void main(){
  float f=noise(p*2.)*.12+noise(p*13.)*.088+noise(p*55.)*.09-.15;
  if(k==3.){
   float leaf=noise(p*7.2)+.54*noise(p*24.);
-  if(leaf<.41)discard;
+  leaf+=.47*noise(p*68.)-.235;
+  if(leaf<.48)discard;
   f+=leaf*.52-.39;
   nd=.46+.31*nd;
  }
- if(k==4.)f+=noise(p*vec2(3.,96.))*.17-.08;
+ if(k==4.){
+  vec2 grain=vec2(abs(N.z)>.6?w.x:w.x+w.y,abs(N.z)>.6?w.y:w.z);
+  float knots=noise(grain*2.1);
+  float stripe=noise(vec2(grain.x*2.8,grain.y*110.+knots*4.));
+  f+=(stripe-.5)*.28-.15*smoothstep(.65,.86,knots);
+  f-=.23*(1.-smoothstep(.018,.045,abs(stripe-.31)))*smoothstep(.61,.81,knots);
+ }
+ if(k==2.)f+=.085*noise(p*86.)-.10*noise(p*.84);
  vec3 a=c*(1.+f)*(vec3(.55,.63,.72)*(.75+.25*N.z)+sun*(.16+nd*.61)*vec3(1.11,.99,.8));
  if(k==6.)a=c*(.92+f+.1*noise(w.xy*.32)+.034*sin(15.*w.x+noise(w.xy)*3.))*(.79+.21*sun);
  if(k==5.){
@@ -130,7 +138,9 @@ void main(){
  }
  if(k==2.)a+=vec3(.36,.26,.10)*sun*pow(max(0.,dot(reflect(-L,N),V)),8.);
  if(k==3.)a+=vec3(.073,.064,.011)*sun;
- a=mix(a,sky,1.-exp(-max(0.,d-17.)*.016));
+ a*=mix(vec3(1.),vec3(1.16,.89,.69),warmth);
+ sky=mix(sky,vec3(1.,.78,.55),warmth);
+ a=mix(a,sky,1.-exp(-max(0.,d-17.)*(.016+.038*mist)));
   if(k==2. && regild>0.)a*=mix(vec3(.82,.78,.69),vec3(1.24,1.17,1.02),smoothstep(w.x-.35,w.x+.35,8.*regild-4.));
  frag=vec4(haze(a,-V,d),1.);
 }"""
@@ -154,7 +164,7 @@ def init(arr,width):
  ls=np.diag([1/22,1/22,-1/150,1])@look(np.array([-52,-44,89]),np.zeros(3))
  ls[2,3]-=np.linalg.norm([-52,-44,89])/150
  gl.glEnable(2929)
-def frame(time,eye,focus,embers=0,regild=0,mobile=None):
+def frame(time,eye,focus,embers=0,regild=0,mobile=None,warmth=0,mist=0):
  extra=0
  if mobile:
   buf=np.ascontiguousarray(mobile,dtype='f').reshape(-1,9)
@@ -164,12 +174,17 @@ def frame(time,eye,focus,embers=0,regild=0,mobile=None):
  a=1.99
  def vp(e,t):return np.array([[a,0,0,0],[0,a*W/H,0,0],[0,0,-1.0006,-.24],[0,0,-1,0]])@look(e,t)
  flip=np.array([1,1,-1])
- for idx,(pr,fb,x,y,m) in enumerate([(sun,depth,3072,3072,ls),(main,reflect,W//2,H//2,vp(eye*flip,focus*flip)),(main,screen,W,H,vp(eye,focus))]):
-  bind(36160,fb[0]);gl.glViewport(0,0,x,y);gl.glClearColor(F(.75 if mobile is not None else .84),F(.83 if mobile is not None else .87),F(.87 if mobile is not None else .84),F(1));gl.glClear(16640)
+ lighting=ls
+ if warmth:
+  origin=np.array([-52,-44,89-47*warmth])
+  lighting=np.diag([1/22,1/22,-1/150,1])@look(origin,np.zeros(3))
+  lighting[2,3]-=np.linalg.norm(origin)/150
+ for idx,(pr,fb,x,y,m) in enumerate([(sun,depth,3072,3072,lighting),(main,reflect,W//2,H//2,vp(eye*flip,focus*flip)),(main,screen,W,H,vp(eye,focus))]):
+  bind(36160,fb[0]);gl.glViewport(0,0,x,y);gl.glClearColor(F(.84+.16*warmth if warmth or mist or mobile is None else .75),F(.87-.09*warmth if warmth or mist or mobile is None else .83),F(.84-.29*warmth if warmth or mist or mobile is None else .87),F(1));gl.glClear(16640)
   use(pr)
-  for name,A in [(b'light',ls),(b'vp',m)]:
+  for name,A in [(b'light',lighting),(b'vp',m)]:
    mm=np.ascontiguousarray(A.T,'f');mat4(loc(pr,name),1,0,mm.ctypes.data)
-  for name,num in [(b'time',time),(b'passNo',idx),(b'embers',embers),(b'regild',regild)]:fn('Uniform1f',None,I,F)(loc(pr,name),num)
+  for name,num in [(b'time',time),(b'passNo',idx),(b'embers',embers),(b'regild',regild),(b'warmth',warmth),(b'mist',mist)]:fn('Uniform1f',None,I,F)(loc(pr,name),num)
   fn('Uniform3f',None,I,F,F,F)(loc(pr,b'eye'),*eye)
   fn('Uniform2f',None,I,F,F)(loc(pr,b'dim'),x,y)
   for i,name,texture in [(1,b'mirror',reflect[1] if idx==2 else 0),(0,b'sm',depth[1] if idx else 0)]:

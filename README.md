@@ -6,6 +6,10 @@ Build short, dated 3D studies of cities, landmarks, countries, civilizations and
 
 *Kyoto, Japan. Selected frames from the 12-second Windows example. The [City of Kyoto account](https://ja.kyoto.travel/komafuda/show.php?id=2251&lang=en) supports the events. The landscape, dimensions, reconstruction sequence and effects are artistic approximations.*
 
+## One-command preview
+
+With dependencies installed, run `python cityfilm.py Kyoto`. This creates a 12-second Golden Pavilion study using a local pack. For your own researched cities run `python cityfilm.py "City name" --packs ./packs`. The [production guide](CRAFT.md) covers optional online research, period maps, character and vessel sources, natural audio and the limits of the effects.
+
 ## Quick start
 
 [MIT License](LICENSE) · [Voice setup](VOICE.md) · [Agent workflow](SKILL.md)

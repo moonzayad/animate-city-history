@@ -12,6 +12,8 @@ def validate(doc):
  require(doc['scope'] in profiles and doc['subject'].strip() and doc['scenes'],'missing scope or subject')
  prev=None
  for s in doc['scenes']:
+  from cast_library import validate_visuals
+  validate_visuals(s)
   y=s['year']
   require(type(y)==int and y!=0 and s['source'].startswith('https://') and s['site'].strip(),'year, source or site missing')
   require(type(s['seconds'])==int and s['seconds']>=2 and s['lines'] and all(0<len(x.strip())<=75 for x in s['lines']),'use short speech phrases')
@@ -69,10 +71,16 @@ def compose(d,o,cues,images=None):
  with sp.Popen(cmd,stdin=sp.PIPE) as enc:
   for s in d['scenes']:
    from siteplan import site_plan
+   from locator import panel
+   geo=s.get('locator',d.get('locator'))
+   card=panel(geo,s['year'],round(W*.425)) if geo else None
+   first=n
    inset=site_plan(s,round(.22*W),d.get('landscape')=='pond') if d.get('site_plan',True) else None
    for _ in range(s['seconds']*24):
     im=next(images) if images is not None else Image.open(o/f'{n+1:06}.png').convert('RGB');draw=ImageDraw.Draw(im,'RGBA')
-    if inset is not None:
+    if card is not None and (n<66 or ('locator' in s and n-first<66)):
+     im.paste(card,(round(W*.052),round(H*.526)),card)
+    elif inset is not None:
      im.paste(inset,(round(.055*W),round(.58*H)),inset)
      draw.text((.165*W,.715*H),'SITE PLAN',font=small,anchor='mm',fill='white',stroke_width=max(1,W//360),stroke_fill='#162027')
     if n==0:im.save(o/'opening.jpg')
@@ -99,6 +107,12 @@ def compose(d,o,cues,images=None):
  info=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(dest)]))['streams']
  require(int(info[0]['nb_frames'])==n and abs(float(info[1]['duration'])-n/24)<.07,'duration mismatch')
  (o/'sources.txt').write_text('\n'.join(str(s['year'])+' '+s['source'] for s in d['scenes']),encoding='utf8')
+ with (o/'sources.txt').open('a',encoding='utf8') as log:
+  for record in [d]+d['scenes']:
+   for a in record.get('models',[]):log.write('\n'+a['model']+' '+a['source'])
+   loc=record.get('locator',{})
+   for pt in loc.get('points',[]):log.write('\n'+pt['name']+' '+pt['source'])
+   for f in loc.get('features',[]):log.write('\n'+f['properties']['source'])
  print(dest,n,'frames verified')
 def main():
  p=argparse.ArgumentParser()
@@ -106,6 +120,7 @@ def main():
  p.add_argument('--scope',choices=profiles,default='city')
  p.add_argument('--width',type=int,choices=[360,720,1080],default=720)
  p.add_argument('--scenic',action='store_true')
+ p.add_argument('--recordings',type=Path)
  p.add_argument('--online',action='store_true')
  p.add_argument('--model')
  p.add_argument('--seconds',type=int,default=62)
@@ -131,6 +146,8 @@ def main():
   require(os.name=='nt','the scenic renderer requires Windows OpenGL')
   require(all(b['kind']!='tower' and b.get('roof') not in ('pyramid','dome') for s in d['scenes'] for b in s['assets']),'use Blender for this geometry')
   require(sum(b.get('floors',1) for s in d['scenes'] for b in s['assets'])<=250,'split this study into smaller chapters')
+ else:
+  require(not any(any(sc.get(key) for key in ('crew','dynamics','models','light','mist')) for sc in d['scenes']),'this pack needs Windows --scenic to preserve cast, lighting or effects')
  job=o/'plan.json'
  if a.resume:require(read(job)==d,'different plan, use fresh output')
  else:job.write_text(json.dumps(d),encoding='utf8')
@@ -157,10 +174,12 @@ def main():
  if a.scenic or d.get('landscape')=='pond':
   from scenic import frames
   from soundscape import mix
-  mix(o,d)
+  mix(o,d,a.recordings)
   compose(d,o,cues,frames(d,range(sum(s['seconds'] for s in d['scenes'])*24)))
   return
  if not a.resume or not all((o/f'{i+1:06}.png').is_file() for i in range(sum(s['seconds'] for s in d['scenes'])*24)):
   sp.run([os.environ.get('HISTORY_BLENDER','blender'),'-b','--factory-startup','--python-exit-code','1','-P',str(home/'architecture.py'),'--',str(job),str(o)],check=True)
+ from soundscape import mix
+ mix(o,d,a.recordings)
  compose(d,o,cues)
 if __name__=='__main__':main()
