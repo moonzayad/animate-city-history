@@ -15,3 +15,6 @@ Show foundations, framing, infill and roofing in local construction order. Check
 
 ## Period continuity for every production
 Treat the modern high-rise study as a camera and staging example only. Before each chapter, date the road surface, street layout, drainage, skyline, building methods, work equipment, transport, clothing, lighting and sound for that place. Check foreground and distant plots at the opening, transition and closing frames. Remove unsupported modern features including asphalt markings, glass towers and motor traffic. Preserve earlier structures where historically documented. Start on empty terrain only when evidence supports it or the sequence is explicitly illustrative. If the renderer cannot depict the period, flag the gap and keep the shot in draft.
+
+## Map review
+For produce.py the SITE PLAN inset shows local asset footprints from the current chapter and a ring at its focus. It is schematic, fixed for the chapter and has no implied geographic north. Check it against the period evidence. For overview and travel shots use a separate dated geographic locator with source, scale and route review. Set site_plan to false in the scene pack if the local inset would mislead or duplicate a supplied map. Never reuse the modern test grid for a period location.

@@ -119,7 +119,15 @@ void main(){
  }
  if(k==4.)f+=noise(p*vec2(3.,96.))*.17-.08;
  vec3 a=c*(1.+f)*(vec3(.55,.63,.72)*(.75+.25*N.z)+sun*(.16+nd*.61)*vec3(1.11,.99,.8));
- if(k==5.)a=mix(a,vec3(.39,.58,.71)+.12*sin(5.*V.z+N.x*3.),.36+.33*abs(N.x));
+ if(k==6.)a=c*(.92+f+.1*noise(w.xy*.32)+.034*sin(15.*w.x+noise(w.xy)*3.))*(.79+.21*sun);
+ if(k==5.){
+  vec3 ray=reflect(-V,N);
+  float block=noise(floor(ray.xy*20.)+3.);
+  float edge=smoothstep(-.02,.01,ray.z+.23-block*.26);
+  vec3 env=mix(vec3(.13,.24,.31)+block*.19,vec3(.66,.81,.89)-.26*ray.z,edge);
+  a=mix(a,env,.44+.38*pow(1.-abs(dot(V,N)),2.));
+  a+=vec3(1.,.87,.58)*pow(max(0.,dot(ray,L)),85.)*.75;
+ }
  if(k==2.)a+=vec3(.36,.26,.10)*sun*pow(max(0.,dot(reflect(-L,N),V)),8.);
  if(k==3.)a+=vec3(.073,.064,.011)*sun;
  a=mix(a,sky,1.-exp(-max(0.,d-17.)*.016));

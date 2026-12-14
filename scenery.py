@@ -39,7 +39,7 @@ class Mesh:
   self.box(0,0,-.06,215,215,.06,'346655',1)
   def h(x,y):
    return .34+max(0,y-6)*(.31+.17*sin(.17*x+.12*y)+.11*cos(y*.26))+.09*sin(2*x+y)+.11*cos(y)
-  def edge(x):return -3.45-.72*sin(.91*x)-1.7*sin(.29*x)**2
+  edge=shoreline
   for j in range(56):
    for i in range(100):
     x=(i-50)*1.35
@@ -121,3 +121,5 @@ class Mesh:
   if b.get('upper')=='gold':
    self.blob(x,y,base+h+.47*H+.25,.1,.09,.22,'ffc84e',2)
    for s in (-1,1):self.poly([(x,y,base+h+.47*H+.25),(x+s*.35,y,base+h+.47*H+.53),(x+s*.18,y,base+h+.47*H+.23)],'ffc84e',2)
+
+def shoreline(x):return -3.45-.72*sin(.91*x)-1.7*sin(.29*x)**2

@@ -23,3 +23,5 @@ Or pass --voice-dir clips with line0.wav through line2.wav matching the three ph
 
 This is a stylized engineering illustration with compressed timing. It does not reproduce Dubai or any particular site. The fleet and access routes are simplified. The crane is removed as a stage change. Do not claim simulated engineering loads, actual site logistics or a verified dismantling sequence. This example is a separate renderer. For new historical films adapt the geometry and timeline from evidence before use.
 The site starts on bare ground. Roads appear progressively and surrounding plots follow staggered schedules for foundations, floors and glazing. The continuous camera moves from a site overview to an overhead foundation view, tracks the working deck and widens to reveal the district.
+
+The inset is a live, local site plan. Gold marks the lot, the white dot shows the camera and the turquoise wedge indicates the viewing direction. The surrounding blocks appear as each plot starts construction. This fictional plan is unsuitable as a geographic reference. Traffic, landscaping, glazing and sidewalks are modern study assets only.

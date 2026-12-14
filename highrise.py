@@ -19,17 +19,18 @@ def beam(g,a,b,w,c):
  for i,r in enumerate(corners):
   s=corners[i-1];g.poly([a+r,b+r,b+s,a+s],c)
 
-def city(g):
+def city(g,plots=None):
  B=g.box;r=g.r
  B(0,0,-.98,300,300,.21,'a48264')
  # Remove shallow strips across the pit before the pile crew arrives.
  for row in range(16):
   g.span=(0,.64+row*.109)
-  B(0,-5.625+row*.75,-.77,12,.753,.78,'cdb993')
+  B(0,-5.625+row*.75,-.77,12,.753,.78,'cdb993',6)
  g.span=(0,16)
  for side in (-1,1):
-  B(0,side*78,-.79,300,144,.8,'cdb993')
-  B(side*78,0,-.79,144,12,.805,'ceb794')
+  g.span=(0,16)
+  B(0,side*78,-.79,300,144,.8,'cdb993',6)
+  B(side*78,0,-.79,144,12,.80,'cdb993',6)
   for axis in [0,1]:
    def rect(x,y,w,d,z,h,c):B(y if axis else x,x if axis else y,z,d if axis else w,w if axis else d,h,c)
    for n in range(-35,35):
@@ -49,10 +50,12 @@ def city(g):
    if (abs(i)<3 and abs(j)<3) or abs(i)==2 or abs(j)==2:continue
    x=i*5;y=j*5;w=r.uniform(2.3,4.6);h=r.uniform(1,6)*(2.8 if r.random()<.21 else 1)
    start=2.2+r.uniform(0,7.4)+.021*math.hypot(x,y)
+   if plots is not None:plots.append((x,y,w,start))
    duration=1.65+min(2.5,h*.22)
    g.span=(start,16)
    B(x,y,.02,w+.14,3.95,.1,'9b9082')
    wall=r.choice(['bbaa93','d6cab3','93a3a8','b8afa2','998779'])
+   glass=['425f6c','435365','796e64','4c6261','375069'][(i*7+j*3)%5]
    floors=max(1,round(h/.91));dz=h/floors
    for level in range(floors):
     z=.12+level*dz
@@ -63,16 +66,32 @@ def city(g):
     g.span=(start+duration*(level+.7)/floors,16)
     B(x,y,z,w-.04,3.75,dz-.115,wall)
     g.span=(start+duration*(level+.97)/floors,16)
-    B(x,y,z+dz*.28,w+.01,3.82,dz*.39,'546775')
+    B(x,y,z+dz*.28,w+.01,3.82,dz*(.36+.075*((i+j)%4)),glass)
    g.span=(start+duration,16)
    B(x,y,h+.12,w+.1,3.9,.12,'efe6d8')
    B(x,y,h+.24,1.2,1,.47,'877e76')
- g.span=(4.6,16)
- for x in range(-42,43,2):
-  for y in [-9.45,10.48]:
-   if r.random()<.26:
-    B(x,y,.052,.87,.43,.18,r.choice(['666a64','874137','e7e6da']))
-    B(x,y,.23,.55,.37,.13,'596578')
+   if abs(x)<=25 and abs(y)<=25:
+    if (i+j)%3==0:
+     B(x-.35,y,h+.24,w*.56,2.35,.85,wall)
+     B(x-.35,y,h+1.09,w*.59,2.41,.09,'ddd4c6')
+    for side in (-1,1):
+     B(x,y+side*1.89,h+.24,w,.075,.19,wall)
+     for bay in range(1,5):
+      g.span=(start+duration,16)
+      B(x+w*(bay/5-.5),y+side*1.924,.12,.084,.065,h,'bba88e' if j%2 else 'e4d8bf')
+    B(x+.81,y+.68,h+.24,.42,.58,.29,'555f67')
+ # Sidewalk paving and planted verges
+ for sign in (-1,1):
+  for n in range(-25,26):
+   if 7<=abs(n)<=12:continue
+   g.span=(4.7+.095*abs(n),16)
+   for axis in range(2):
+    x,y=(n,sign*12.16) if axis else (sign*12.16,n)
+    B(x,y,.035,.984,.984,.075,'beb6a5')
+    if n%3==0:
+     B(x,y,.11,.077,.077,.65,'705744')
+     g.blob(x,y,.85,.42,.4,.53,'58704a')
+     g.blob(x+.12,y,.99,.32,.33,.38,'859453')
  g.span=(1.24,16)
  for i in range(45):
   x=r.uniform(-5.9,5.9);y=r.uniform(-5.8,-4.75)
@@ -126,6 +145,14 @@ def machine(t,cfg):
  if t<.65:return []
  g=Mesh();B=g.box
  gold='f3ac28';black='242b32';red='ca412c';white='fff0d4'
+ if t>=4.6:
+  for lane in (-1,1):
+   for i in range(6):
+    x=lane*((t*4.7+i*13)%78-39);y=lane*10+lane*.57
+    B(x,y,.115,.93,.4,.15,('934338','294359','e7e1cb')[i%3])
+    B(x,y,.265,.53,.37,.12,'445768')
+    for v in (-1,1):
+     for u in (-1,1):B(x+u*.30,y+v*.19,.06,.16,.075,.145,black)
  if t<3.37:
   x=-3.6-.95*ease((t-2.45)/1.6);y=-5.08+1.72*ease((t-.65)/.92)
   for s in [-1,1]:
@@ -183,13 +210,39 @@ def machine(t,cfg):
  return g.rows
 
 
+def locator(im,plots,t,eye,at):
+ # Orthographic local plan. The live camera and scene share XY coordinates.
+ from PIL import Image,ImageDraw
+ w=im.width;m=420;k=5
+ tile=Image.new('RGBA',(m,m));pen=ImageDraw.Draw(tile)
+ pen.rounded_rectangle((1,1,m-2,m-2),40,fill=(14,33,41,224),outline='#e3d9b9',width=4)
+ def xy(x,y):return (210+x*k,210-y*k)
+ def box(x,y,a,b,c):pen.rectangle((xy(x-a/2,y+b/2),xy(x+a/2,y-b/2)),fill=c)
+ for x,y,width,start in plots:
+  if start<=t and max(abs(x),abs(y))<=35:box(x,y,width,3.8,'#88a09e')
+ for side in (-1,1):
+  for axis in range(2):
+   extent=min(76,max(0,(t-.85-axis*.39)*6/.062))
+   if extent:box(side*10 if axis else 0,0 if axis else side*10,3 if axis else extent,extent if axis else 3,'#d8ceaf')
+ box(0,0,12,12,'#e6aa4b')
+ if t>=4.25:box(0,0,6.2,5.46,'#ffefd0')
+ x,y=xy(*eye[:2]);a=math.atan2(eye[1]-at[1],at[0]-eye[0])
+ pen.polygon([(x,y)]+[(x+65*cos(a+b),y+65*sin(a+b)) for b in (-.44,.44)],fill='#57bdb5')
+ pen.ellipse((x-11,y-11,x+11,y+11),fill='white',outline='#143238',width=3)
+ size=round(.23*w)
+ tile=tile.resize((size,size),Image.Resampling.LANCZOS)
+ im.paste(tile,(round(w*.708),round(im.height*.06)),tile)
+ draw=ImageDraw.Draw(im)
+ draw.rectangle((.06*w,.138*im.height,.06*w+.54*w*t/16,.138*im.height+max(2,w//230)),fill='#ecb659')
+ return im
+
 def render_frames(d,indices):
  import scenic_gl as gl
- g=Mesh();city(g);structure(g,d)
+ plots=[];g=Mesh();city(g,plots);structure(g,d)
  gl.init(g.rows,d['width']);del g
  H=d['height']
  # Keep the working floor near the centre before revealing the skyline.
- keys=np.array([[0,-61,39,37,0,0,0],[1.7,-47,29,17,-1,-2,0],[3.6,-24,55,19,0,0,0],[5.45,-12,19,15,1.2,0,4.4],[7.1,-2,9,17,1,0,9.5],[9.35,10,13,29,0,0,10],[11.7,22,8,16,1.5,0,21],[13.6,33,6,15,1.6,0,25],[16,51,12,37,0,0,14]],float)
+ keys=np.array([[0,-64,47,30,0,0,0],[1.7,-48,32,19,-1,-2,0],[3.6,-24,63,21,0,0,0],[5.45,-12,19,15,1.2,0,4.4],[7.1,-2,9,17,1,0,9.5],[9.35,10,13,29,0,0,10],[11.7,22,8,16,1.5,0,21],[13.6,38,8,19,1.6,0,25],[16,56,12,39,0,0,14]],float)
  keys[:,6]*=H/24
  keys[:,3]*=max(1,H/24)
  times=keys[:,0];poses=keys[:,1:]
@@ -202,7 +255,7 @@ def render_frames(d,indices):
   a,e,r,x,y,z=poses[j]+ease(u)*(poses[j+1]-poses[j])+dt*u*(1-u)*((1-u)*slopes[j]-u*slopes[j+1])
   a,e=math.radians(a),math.radians(e)
   at=np.array([x,y,z]);eye=at+r*np.array([sin(a)*cos(e),-cos(a)*cos(e),sin(e)])
-  yield gl.frame(t,eye,at,mobile=machine(t,d))
+  yield locator(gl.frame(t,eye,at,mobile=machine(t,d)),plots,t,eye,at)
 
 def study(width,levels=24,height=24):
  if not (12<=levels<=32 and 20<=height<=30):raise ValueError('unsupported proportions')

@@ -68,8 +68,13 @@ def compose(d,o,cues,images=None):
  n=0
  with sp.Popen(cmd,stdin=sp.PIPE) as enc:
   for s in d['scenes']:
+   from siteplan import site_plan
+   inset=site_plan(s,round(.22*W),d.get('landscape')=='pond') if d.get('site_plan',True) else None
    for _ in range(s['seconds']*24):
     im=next(images) if images is not None else Image.open(o/f'{n+1:06}.png').convert('RGB');draw=ImageDraw.Draw(im,'RGBA')
+    if inset is not None:
+     im.paste(inset,(round(.055*W),round(.58*H)),inset)
+     draw.text((.165*W,.715*H),'SITE PLAN',font=small,anchor='mm',fill='white',stroke_width=max(1,W//360),stroke_fill='#162027')
     if n==0:im.save(o/'opening.jpg')
     y=s['year'];label=str(abs(y))+(' BCE' if y<0 else '')
     def put(x,y,t,f,c='white',anchor='la'):
