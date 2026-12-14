@@ -1,0 +1,428 @@
+{
+  "subject": "Golden Pavilion",
+  "scope": "landmark",
+  "scenes": [
+    {
+      "site": "Kyoto",
+      "year": 1950,
+      "seconds": 4,
+      "lines": [
+        "Fire destroyed the Golden Pavilion."
+      ],
+      "assets": [
+        {
+          "kind": "water",
+          "material": "water",
+          "rect": [
+            0,
+            -16,
+            80,
+            26,
+            0.05
+          ]
+        },
+        {
+          "kind": "road",
+          "material": "road",
+          "rect": [
+            0,
+            4,
+            18,
+            1,
+            0.04
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            -6,
+            1,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            6,
+            2,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            -5,
+            6,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            4,
+            5,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            1,
+            7,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            -8,
+            5,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            8,
+            6,
+            2,
+            2,
+            5
+          ]
+        },
+        {
+          "kind": "rubble",
+          "material": "ash",
+          "rect": [
+            0,
+            0,
+            6,
+            5,
+            0.21
+          ]
+        }
+      ],
+      "source": "https://ja.kyoto.travel/komafuda/show.php?id=2251&lang=en",
+      "focus": [
+        0,
+        0,
+        2
+      ],
+      "from": [
+        -32,
+        28,
+        20
+      ],
+      "to": [
+        -12,
+        28,
+        20
+      ]
+    },
+    {
+      "site": "Kyoto",
+      "year": 1955,
+      "seconds": 4,
+      "lines": [
+        "Five years later, it was rebuilt."
+      ],
+      "assets": [
+        {
+          "kind": "water",
+          "material": "water",
+          "rect": [
+            0,
+            -16,
+            80,
+            26,
+            0.05
+          ]
+        },
+        {
+          "kind": "road",
+          "material": "road",
+          "rect": [
+            0,
+            4,
+            18,
+            1,
+            0.04
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            -6,
+            1,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            6,
+            2,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            -5,
+            6,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            4,
+            5,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            1,
+            7,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            -8,
+            5,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            8,
+            6,
+            2,
+            2,
+            5
+          ]
+        },
+        {
+          "kind": "building",
+          "rect": [
+            0,
+            0,
+            6,
+            5,
+            6
+          ],
+          "floors": 3,
+          "material": "timber",
+          "upper": "gold",
+          "cover": "slate",
+          "roof": "hip",
+          "tiers": true,
+          "taper": 0.85,
+          "construct": true
+        }
+      ],
+      "source": "https://ja.kyoto.travel/komafuda/show.php?id=2251&lang=en",
+      "focus": [
+        0,
+        0,
+        2
+      ],
+      "from": [
+        -12,
+        28,
+        20
+      ],
+      "to": [
+        8,
+        28,
+        20
+      ]
+    },
+    {
+      "site": "Kyoto",
+      "year": 1987,
+      "seconds": 4,
+      "lines": [
+        "Workers replaced the gold leaf."
+      ],
+      "assets": [
+        {
+          "kind": "water",
+          "material": "water",
+          "rect": [
+            0,
+            -16,
+            80,
+            26,
+            0.05
+          ]
+        },
+        {
+          "kind": "road",
+          "material": "road",
+          "rect": [
+            0,
+            4,
+            18,
+            1,
+            0.04
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            -6,
+            1,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            6,
+            2,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            -5,
+            6,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            4,
+            5,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            1,
+            7,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            -8,
+            5,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "kind": "tree",
+          "material": "tree",
+          "rect": [
+            8,
+            6,
+            2,
+            2,
+            5
+          ]
+        },
+        {
+          "kind": "building",
+          "rect": [
+            0,
+            0,
+            6,
+            5,
+            6
+          ],
+          "floors": 3,
+          "material": "timber",
+          "upper": "gold",
+          "cover": "slate",
+          "roof": "hip",
+          "tiers": true,
+          "taper": 0.85,
+          "construct": false
+        }
+      ],
+      "source": "https://ja.kyoto.travel/komafuda/show.php?id=2251&lang=en",
+      "focus": [
+        0,
+        0,
+        2
+      ],
+      "from": [
+        8,
+        28,
+        20
+      ],
+      "to": [
+        28,
+        28,
+        20
+      ]
+    }
+  ]
+}

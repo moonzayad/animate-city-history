@@ -1,0 +1,134 @@
+{
+  "subject": "Golden Pavilion",
+  "scope": "landmark",
+  "scenes": [
+    {
+      "site": "Kyoto",
+      "year": 1950,
+      "seconds": 4,
+      "lines": [
+        "Fire destroyed the Golden Pavilion."
+      ],
+      "assets": [
+        {
+          "kind": "rubble",
+          "material": "ash",
+          "rect": [
+            0,
+            0,
+            6,
+            5,
+            0.21
+          ]
+        }
+      ],
+      "source": "https://ja.kyoto.travel/komafuda/show.php?id=2251&lang=en",
+      "focus": [
+        0,
+        0,
+        3.4
+      ],
+      "from": [
+        -32,
+        16,
+        18
+      ],
+      "to": [
+        -14,
+        16,
+        18
+      ],
+      "effect": "embers"
+    },
+    {
+      "site": "Kyoto",
+      "year": 1955,
+      "seconds": 4,
+      "lines": [
+        "Five years later, it was rebuilt."
+      ],
+      "assets": [
+        {
+          "kind": "building",
+          "rect": [
+            0,
+            0,
+            6,
+            5,
+            6
+          ],
+          "floors": 3,
+          "material": "timber",
+          "upper": "gold",
+          "cover": "slate",
+          "roof": "hip",
+          "tiers": true,
+          "taper": 0.83,
+          "construct": true
+        }
+      ],
+      "source": "https://ja.kyoto.travel/komafuda/show.php?id=2251&lang=en",
+      "focus": [
+        0,
+        0,
+        3.4
+      ],
+      "from": [
+        -14,
+        16,
+        18
+      ],
+      "to": [
+        4,
+        16,
+        18
+      ]
+    },
+    {
+      "site": "Kyoto",
+      "year": 1987,
+      "seconds": 4,
+      "lines": [
+        "Workers replaced the gold leaf."
+      ],
+      "assets": [
+        {
+          "kind": "building",
+          "rect": [
+            0,
+            0,
+            6,
+            5,
+            6
+          ],
+          "floors": 3,
+          "material": "timber",
+          "upper": "gold",
+          "cover": "slate",
+          "roof": "hip",
+          "tiers": true,
+          "taper": 0.83,
+          "construct": false
+        }
+      ],
+      "source": "https://ja.kyoto.travel/komafuda/show.php?id=2251&lang=en",
+      "focus": [
+        0,
+        0,
+        3.4
+      ],
+      "from": [
+        4,
+        16,
+        18
+      ],
+      "to": [
+        22,
+        16,
+        18
+      ],
+      "effect": "regild"
+    }
+  ],
+  "landscape": "pond"
+}

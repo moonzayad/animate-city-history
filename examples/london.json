@@ -1,0 +1,49 @@
+{
+  "fps": 24,
+  "sources": {
+    "fire": {
+      "from": 1666,
+      "to": 1666,
+      "url": "https://www.londonmuseum.org.uk/collections/london-stories/great-fire-of-london/",
+      "locator": "Opening account of Pudding Lane",
+      "supports": "The Great Fire began in Pudding Lane. Does not establish a street plan."
+    },
+    "fair": {
+      "from": 1684,
+      "to": 1684,
+      "url": "https://www.londonmuseum.org.uk/collections/v/object-96982/view-of-a-frost-fair-on-the-thames-in-1684/",
+      "locator": "Object 96982, labelled activities",
+      "supports": "Football and a printing booth at the frost fair. Does not establish crowd routes."
+    }
+  },
+  "shots": [
+    {
+      "year": 1666,
+      "seconds": 5,
+      "features": [
+        {
+          "kind": "event",
+          "label": "Great Fire",
+          "certainty": "documented",
+          "evidence": [
+            "fire"
+          ]
+        }
+      ]
+    },
+    {
+      "year": 1684,
+      "seconds": 5,
+      "features": [
+        {
+          "kind": "event",
+          "label": "Thames frost fair",
+          "certainty": "documented",
+          "evidence": [
+            "fair"
+          ]
+        }
+      ]
+    }
+  ]
+}
